@@ -13,7 +13,7 @@ Browse sources :
   * [InteractiveImageDemo.java](https://github.com/ochafik/nativelibs4java/tree/master/libraries/OpenCL/InteractiveImageDemo/src/main/java/com/nativelibs4java/opencl/demos/interactiveimage/InteractiveImageDemo.java)
 
 Learn more :
-  * [Using Images in JavaCL](./UsingImages.md)
+  * [Using Images in JavaCL](./UsingImages)
 
 ##  Interactive OpenGL Particles Animation Demo 
 
@@ -27,8 +27,8 @@ Browse sources :
   * [ParticlesDemo.java](https://github.com/ochafik/nativelibs4java/tree/master/libraries/OpenCL/Demos/src/main/java/com/nativelibs4java/opencl/demos/particles/ParticlesDemo.java)
 
 Learn more :
-  * [Read from and write to buffers and images](./ReadFromAndWriteToBuffersAndImages.md)
-  * [Sharing data with OpenGL](./SharingDataWithOpenGL.md)
+  * [Read from and write to buffers and images](./ReadFromAndWriteToBuffersAndImages)
+  * [Sharing data with OpenGL](./SharingDataWithOpenGL)
 
 ##  Mandelbrot 
 

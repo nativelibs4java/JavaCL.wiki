@@ -99,7 +99,7 @@ This file contains a single cross-platform JavaCL dependency :
   </dependencies>
 ```
 
-It also contains the configuration needed by the [JavaCL Generator](./JavaCLGenerator.md) plugin, which will help make your kernels programming experience a lot (type-)safer and more enjoyable (see below).
+It also contains the configuration needed by the [JavaCL Generator](./JavaCLGenerator) plugin, which will help make your kernels programming experience a lot (type-)safer and more enjoyable (see below).
 
 ###  The `add_floats` OpenCL kernel 
 
@@ -199,7 +199,7 @@ out[9] = -0.49901175
 
 Saw that "javacl-generator" plugin configuration in the `pom.xml` file ?
 
-[JavaCL Generator](./JavaCLGenerator.md) is a tool that parses any `.cl` file present in `src/main/opencl` and creates a wrapper class that only accepts the correct argument types and numbers, instead of the all-forgiving [CLKernel.setArgs(Object...)](http://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/CLKernel.html#setArgs(java.lang.Object...)) that might make your program crash at runtime if you used an incorrect argument type (or missed an argument).
+[JavaCL Generator](./JavaCLGenerator) is a tool that parses any `.cl` file present in `src/main/opencl` and creates a wrapper class that only accepts the correct argument types and numbers, instead of the all-forgiving [CLKernel.setArgs(Object...)](http://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/CLKernel.html#setArgs(java.lang.Object...)) that might make your program crash at runtime if you used an incorrect argument type (or missed an argument).
 
 As the Maven `pom.xml` file you've got from the archetype already contains the correct configuration for the generator, you can simply modify the host code as follows (see `JavaCLTutorial2.java`):
 ```
@@ -271,9 +271,9 @@ That's it ! In this short tutorial, you've seen how to :
   * setup a simple JavaCL project (in command-line, with Netbeans or IntelliJ IDEA)
   * allocate OpenCL buffers
   * call and chain executions of simple OpenCL kernels
-  * use the [JavaCL Generator](./JavaCLGenerator.md) to get free compile-time checks of OpenCL kernel arguments and less boilerplate code
+  * use the [JavaCL Generator](./JavaCLGenerator) to get free compile-time checks of OpenCL kernel arguments and less boilerplate code
 
-Want to see more ? Give a look a some [samples and demos](./SamplesAndDemos.md).
+Want to see more ? Give a look a some [samples and demos](./SamplesAndDemos).
 
 Need more info on how to write kernels ? Make sure to read the official [OpenCL 1.0 Reference Pages](http://www.khronos.org/registry/cl/sdk/1.0/docs/man/xhtml/).
 

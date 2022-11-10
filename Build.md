@@ -46,7 +46,7 @@ Two files in JavaCL's sources rely on the Jogamp JOGL OpenGL bindings (`Particle
 
 To proceed with the build, you can delete these files or install JOGL manually.
 
-The JOGL paragraph of the [Install](./Usage.md) page explains *how to install the latest version of Jogamp's JOGL on your system in a few seconds*.
+The JOGL paragraph of the [Install](./Usage) page explains *how to install the latest version of Jogamp's JOGL on your system in a few seconds*.
 
 ##  Regenerating low-level bindings 
 

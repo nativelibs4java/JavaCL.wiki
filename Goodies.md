@@ -74,7 +74,7 @@ int value = reductor.reduce(queue, input).get();
 
 ##  UJMP Matrices 
 
-The [Java Matrix Package (UJMP)](./Universal.md) library is an amazing project that provides a comprehensive API that covers most if not all linear algebra needs, with default implementations as well as wrapper implementations for all existing prominent Java matrix packages on Earth (give a look at its [http://www.ujmp.org/java-matrix/feature-list/ features list](http://ujmp.org), it's just mind-bloggling !).
+The [Java Matrix Package (UJMP)](./Universal) library is an amazing project that provides a comprehensive API that covers most if not all linear algebra needs, with default implementations as well as wrapper implementations for all existing prominent Java matrix packages on Earth (give a look at its [http://www.ujmp.org/java-matrix/feature-list/ features list](http://ujmp.org), it's just mind-bloggling !).
 
 ###  Maven JavaCL Blas dependency 
 

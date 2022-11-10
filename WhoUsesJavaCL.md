@@ -2,7 +2,7 @@
 
 ###  JavaCL Parallel Primitives 
 
-The [Parallel Primitives] (from [http://kazocsaba.blogspot.com/ Kazó Csaba], who also [http://code.google.com/p/bridj/wiki/CreditsAndLicense contributes to JavaCL](./JavaCL.md)) provides reduction and scan utilities that go beyond [Goodies those provided in JavaCL](http://gitorious.org/javaclpp/pages/Home), and more...
+The [Parallel Primitives] (from [http://kazocsaba.blogspot.com/ Kazó Csaba], who also [http://code.google.com/p/bridj/wiki/CreditsAndLicense contributes to JavaCL](./JavaCL)) provides reduction and scan utilities that go beyond [Goodies those provided in JavaCL](http://gitorious.org/javaclpp/pages/Home), and more...
 
 ###  ScalaCL 
 
@@ -18,5 +18,5 @@ There appears to be [experimentations with JavaCL](http://www.heatonresearch.com
 
 ###  Academics 
 
-  * The [Research Group](./JStar.md) from [http://www.waikato.ac.nz/ The University of Waikato](http://www.cs.waikato.ac.nz/research/jstar/)
-  * The [of Sciences / Department of Computer Sciences](./Faculty.md) from [http://www.cs.vu.nl/en/index.asp The University of Amsterdam](http://wiki.cs.vu.nl/mp/index.php/OpenCL_Java_high-level_API)
+  * The [Research Group](./JStar) from [http://www.waikato.ac.nz/ The University of Waikato](http://www.cs.waikato.ac.nz/research/jstar/)
+  * The [of Sciences / Department of Computer Sciences](./Faculty) from [http://www.cs.vu.nl/en/index.asp The University of Amsterdam](http://wiki.cs.vu.nl/mp/index.php/OpenCL_Java_high-level_API)

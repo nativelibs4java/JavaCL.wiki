@@ -1,8 +1,8 @@
 # Tutorials available for JavaCL
 
 Official tutorials :
-  * Simple [Getting Started] tutorial : will guide you through calling OpenCL kernels with and without the [JavaCLGenerator JavaCL Generator](./GettingStarted.md)
-  * [your first OpenCL Discrete Fourier Transform with JavaCL in 15 minutes](./Write.md) : uses the old JNA version of JavaCL (see the [MigratingFromJNAToBridJ migration page](http://ochafik.com/blog/?p=501))
+  * Simple [Getting Started] tutorial : will guide you through calling OpenCL kernels with and without the [JavaCLGenerator JavaCL Generator](./GettingStarted)
+  * [your first OpenCL Discrete Fourier Transform with JavaCL in 15 minutes](./Write) : uses the old JNA version of JavaCL (see the [MigratingFromJNAToBridJ migration page](http://ochafik.com/blog/?p=501))
 
 Blog entries :
   * [GSS MAHADEVAN'S blog](http://mahadevangorti.blogspot.com/search/label/JavaCL)

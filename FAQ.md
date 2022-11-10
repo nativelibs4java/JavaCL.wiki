@@ -43,7 +43,7 @@ val r = f.zip(f.map(_ * 2f)).zipWithIndex.map(t => {
   })
 ```
   [Learn More...](http://code.google.com/p/scalacl/wiki/FAQ)
-  * OpenCL4Java : [wrappings] auto-JNAerated by [http://jnaerator.googlecode.com/ JNAerator](./C-style.md) (they use [http://jna.dev.java.net/ JNA](https://github.com/ochafik/nativelibs4java/tree/master/libraries/OpenCL/target/site/apidocs/com/nativelibs4java/opencl/OpenCLLibrary.html) to make the glue with native code)
+  * OpenCL4Java : [wrappings] auto-JNAerated by [http://jnaerator.googlecode.com/ JNAerator](./C-style) (they use [http://jna.dev.java.net/ JNA](https://github.com/ochafik/nativelibs4java/tree/master/libraries/OpenCL/target/site/apidocs/com/nativelibs4java/opencl/OpenCLLibrary.html) to make the glue with native code)
   ```		
 cl_device_id[] ids = new cl_device_id[nDevs];
 OpenCLLibrary.INSTANCE.clGetDeviceIDs(null, CL_DEVICE_TYPE_GPU | CL_DEVICE_TYPE_CPU, nDevs, ids, pCount));
@@ -73,9 +73,9 @@ See [this thread on macresearch.org](http://www.macresearch.org/opencl_episode4#
 
 ###  Which platforms does JavaCL support ? 
 
-Short answer is "all of them". Please [read details here...](./HardwareRequirements.md)
+Short answer is "all of them". Please [read details here...](./HardwareRequirements)
 
-Beware though that *on Linux you'll have to alter your environment settings to avoid crashes*. Please [read details here...](./TroubleShootingJavaCLOnLinux.md)
+Beware though that *on Linux you'll have to alter your environment settings to avoid crashes*. Please [read details here...](./TroubleShootingJavaCLOnLinux)
 
 ###  How do I build JavaCL / ScalaCL / OpenCL4Java ? 
 
@@ -97,7 +97,7 @@ java -cp javacl-demos-1.0-SNAPSHOT-shaded.jar com.nativelibs4java.opencl.demos.h
 
 ###  What demos are available ? 
 
-[JavaCL's most notable demos](./SamplesAndDemos.md) are :
+[JavaCL's most notable demos](./SamplesAndDemos) are :
   * Particles Demo : shows a particles system animated in real time
   * Interactive Image Transform Demo : lets you edit image transformation kernels and run them on the fly (with examples provided)
   * Hardware Report : displays information about the available OpenCL implementations detected on your setup, with details on each device.
@@ -130,7 +130,7 @@ JavaCL has a [user group / mailing-list](http://groups.google.com/group/nativeli
 
 Here are some ways to contribute to JavaCL :
   * Join the [user group / mailing-list](http://groups.google.com/group/nativelibs4java) and help newbies
-  * Download the source code and make it evolve / help fix bugs (for a list of pending bugs, please [go to the Issues page](./Issues.md)
+  * Download the source code and make it evolve / help fix bugs (for a list of pending bugs, please [go to the Issues page](./Issues)
   * Make remarks / suggestions / create content for the project's documentation (including this page)
   * Create new demos
   * Contribute hardware (weird platforms, weird graphic cards) to the project
