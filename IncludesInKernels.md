@@ -18,7 +18,7 @@ JavaCL provides two ways to include files easily from your OpenCL kernels :
 Additionally, the JavaCL Project contains a new library called LibCL, which [gathers useful includes for OpenCL kernels](https://github.com/ochafik/nativelibs4java/tree/master/libraries/OpenCL/LibCL/#LibCL%2Fsrc%2Fmain%2Fresources%2FLibCL). It is bundled as a plain old JAR and contains resources that are includable using JavaCL's classpath inclusion mechanism.
 
 If you use Maven, you just need to add the following dependency to get started :
-```
+```xml
 	<dependency>
 	  <groupId>com.nativelibs4java</groupId>
 	  <artifactId>libcl-bridj</artifactId>
@@ -27,7 +27,7 @@ If you use Maven, you just need to add the following dependency to get started :
 ```
 
 You can then include any of [LibCL's files](https://github.com/ochafik/nativelibs4java/tree/master/libraries/OpenCL/LibCL/#LibCL%2Fsrc%2Fmain%2Fresources%2FLibCL) in your kernels, say RGB `<->` HSL conversion functions, for instance :
-```
+```c
 #include "LibCL/rgba2hsla.cl"
 #include "LibCL/hsla2rgba.cl"
 

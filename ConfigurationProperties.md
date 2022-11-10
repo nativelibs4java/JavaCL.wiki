@@ -9,7 +9,7 @@ There are a few parameters which can be supplied to JavaCL when executing your p
 
 Example:
 
-```
+```bash
 java -Djavacl.cacheBinaries=false -jar yourprogram.jar
 
 # On Bourne-style shells:

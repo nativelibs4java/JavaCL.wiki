@@ -9,7 +9,7 @@ OpenCL supports an optional OpenGL interoperability, which starts to be implemen
 
 Setting up an OpenGL-compatible OpenCL context with JavaCL is easy, but as of this writing the resulting context can very instable, depending on the version of your driver. Only experience will tell you if you really want to enable the interoperability.
 
-```
+```java
 CLContext context = JavaCL.createContextFromCurrentGL();
 ```
 
@@ -20,7 +20,7 @@ Yup, that's it.
 ###  Vertex Buffer Objects (VBO) 
 
 They'll be visible to OpenCL as `CLBuffer<Byte>` instances (see [CLContext.createBufferFromGLBuffer(...)](https://nativelibs4java.sourceforge.net/sites/javacl/apidocs/com/nativelibs4java/opencl/CLContext.html#createBufferFromGLBuffer(com.nativelibs4java.opencl.CLMem.Usage,%20int)))
-```
+```java
 int vbo = ... ;
 CLBuffer<Byte> buffer = context.createBufferFromGLBuffer(usage, vbo);
 ```

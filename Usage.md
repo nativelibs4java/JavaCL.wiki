@@ -41,7 +41,7 @@ As the jogamp OpenGL bindings are still a bit uneasy to install, here's a simpli
 /usr/lib/jvm/java-6-openjdk/jre/lib/ext/
 ```
       So you might install JOGL like this (download included, shown here for i586 architecture) :
-```
+```bash
 cd /usr/lib/jvm/java-6-openjdk/jre/lib/ext/
 sudo wget https://nativelibs4java.sourceforge.net/thirdparty/jogl/jogl-linux-i586-latest.zip
 sudo unzip jogl-linux*.zip
@@ -62,7 +62,7 @@ C:\Program Files\Java\jre-1.6.0\lib\ext
 ###  With Maven 
 
 The JavaCL plugin can be used with [Maven](https://maven.apache.org/), simply edit your `pom.xml` as follows :
-```
+```xml
 <project>
   ...
   <repositories>
@@ -88,7 +88,7 @@ The JavaCL plugin can be used with [Maven](https://maven.apache.org/), simply ed
 ###  With sbt (simple-build-tool) 
 
 Add these two lines to your project file :
-```
+```scala
 import sbt._
 class MyProject(info: ProjectInfo) extends DefaultProject(info)
 {
@@ -102,12 +102,12 @@ class MyProject(info: ProjectInfo) extends DefaultProject(info)
 If you're not using Maven, Gradle, sbt or any other build manager, you can proceed to the [downloads section](https://code.google.com/p/javacl/downloads/list) and add `javacl-x.x.x-shaded.jar` to your classpath manually :
 
 Compile some code :
-```
+```bash
 javac -cp javacl-x.x.x-shaded.jar MyTest.java
 ```
 
 Run the code (replace the semi-colon ';' by ':' on Unix systems) :
-```
+```bash
 java -cp javacl-x.x.x-shaded.jar;. MyTest
 ```
 

@@ -33,8 +33,8 @@ If you use a `__global float*` argument in a kernel of yours, you can either cho
 
 ####  Host-allocated pointers 
 
-<table><tr><th>JavaCL / BridJ</th><th>JavaCL / JNA</th></tr><tr><td>
-```
+JavaCL / BridJ
+```java
 CLContext context = ... ;
 
 int size = 100;
@@ -44,8 +44,9 @@ Pointer<Float> ptr = Pointer.allocateFloats(size).order(context.getByteOrder());
 // keep ptr as the primary data source
 CLBuffer<Float> clBuffer = context.createBuffer(CLMem.Usage.InputOutput, ptr, false);
 ```
-</td><td>
-```
+
+JavaCL / JNA
+```java
 CLContext context = ... ;
 
 int size = 100;
@@ -55,18 +56,17 @@ FloatBuffer ptr = ByteBuffer.allocateDirect(size * 4).byteOrder(context.getByteO
 // keep ptr as the primary data source
 CLBuffer<FloatBuffer> clBuffer = context.createBuffer(CLMem.Usage.InputOutput, ptr, false);
 ```
-</td></tr></table>
 
 ####  Device-allocated pointers 
 
 Allocate a zeroed-out buffer :
-```
+```java
 int size = 100;
 CLBuffer<Float> buffer = context.createFloatBuffer(CLMem.Usage.InputOutput, size);
 ```
 
 Allocate a buffer as a copy of existing data :
-```
+```java
 // Last 'true' argument asks for a copy of ptr to be made in the device memory. 
 // The clBuffer will have no further link to ptr.
 CLBuffer<Float> clBuffer = context.createBuffer(CLMem.Usage.InputOutput, ptr, true);
@@ -74,13 +74,14 @@ CLBuffer<Float> clBuffer = context.createBuffer(CLMem.Usage.InputOutput, ptr, tr
 
 ###  Reading from / Writing to a buffer 
 
-```
+```java
 CLContext context = ... ; // e.g. JavaCL.getBestContext()
 CLQueue queue = ... ; // e.g. context.createDefaultQueue()
 CLBuffer<Float> clBuffer = ... ; // e.g. context.createFloatBuffer(CLMem.Usage.InputOutput, size)
 ```
-<table><tr><th>JavaCL / BridJ</th><th>JavaCL / JNA</th></tr><tr><td>
-```
+
+JavaCL / BridJ
+```java
 // Reading everything to a new native memory location :
 Pointer<Float> data = clBuffer.read(queue);
 
@@ -91,8 +92,9 @@ data = clBuffer.read(queue, 3, 7);
 data = Pointer.allocateFloats(7).order(context.getByteOrder());
 clBuffer.read(queue, 3, 7, data, true); // 'true' : blocking operation
 ```
-</td><td>
-```
+
+JavaCL / JNA
+```java
 // Reading everything to a new buffer :
 FloatBuffer data = clBuffer.read(queue);
 
@@ -104,14 +106,13 @@ data = clBuffer.read(queue, 3, 7);
 data = NIOUtils.directFloats(7, context.getByteOrder());
 clBuffer.read(queue, 3, 7, data, true); // 'true' : blocking operation
 ```
-</td></tr></table>
 
 ###  Mapping a buffer for read / write operations 
 
 Mapping a buffer is only guaranteed to work for buffers allocated from host-pointers.
 
-<table><tr><th>JavaCL / BridJ</th><th>JavaCL / JNA</th></tr><tr><td>
-```
+JavaCL / BridJ
+```java
 CLBuffer<Float> clBuffer = ... ; 
 
 try {
@@ -122,8 +123,9 @@ try {
   // map didn't succeed : maybe use CLBuffer.write / read instead.
 }
 ```
-</td><td>
-```
+
+JavaCL / JNA
+```java
 CLBuffer<Float> clBuffer = ... ; 
 
 try {
@@ -134,7 +136,6 @@ try {
   // map didn't succeed : maybe use CLBuffer.write / read instead.
 }
 ```
-</td></tr></table>
 
 ##  Important Note on Endianness 
 

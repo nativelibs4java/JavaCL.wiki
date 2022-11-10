@@ -13,7 +13,7 @@ The _JavaCL Generator_ is a Maven plugin that automatically parses any OpenCL so
 ###  Example OpenCL source file 
 
 In the rest of this page, we'll consider the following kernels (from the [tutorial](./GettingStarted)), saved in the file `src/main/opencl/tutorial/TutorialKernels.cl`:
-```
+```c
 __kernel void add_floats(__global const float* a, __global const float* b, __global float* out, int n) 
 {
     int i = get_global_id(0);
@@ -37,7 +37,7 @@ __kernel void fill_in_values(__global float* a, __global float* b, int n)
 ###  Maven configuration for the JavaCL Generator 
 
 This is the configuration needed in your `pom.xml` to make use of the generator (it adds up to the [JavaCL dependency and NativeLibs4Java repository configuration](https://code.google.com/p/javacl/wiki/Usage#With_Maven)) :
-```
+```xml
 <project>
   ...
   <build>
@@ -65,7 +65,7 @@ This is the configuration needed in your `pom.xml` to make use of the generator 
 ###  Generated code 
 
 At each Maven compilation, the JavaCL Generator plugin will automatically generate the following wrapper as `target/generated-sources/main/java/tutorial/TutorialKernels.java` :
-```
+```java
 package com.mycompany;
 import com.nativelibs4java.opencl.CLAbstractUserProgram;
 import com.nativelibs4java.opencl.CLBuffer;
@@ -114,7 +114,7 @@ Remember why you're using Java/Scala instead of Php/Ruby ? Get the free compile-
 ###  Less boilerplate code 
 
 Compare this (*with* the generator) :
-```
+```java
 TutorialKernels kernels = new TutorialKernels(context);
 int[] globalSizes = new int[] { n };
 CLEvent fillEvt = kernels.fill_in_values(queue, a, b, n, globalSizes, null);
@@ -122,7 +122,7 @@ CLEvent addEvt = kernels.add_floats(queue, a, b, out, n, globalSizes, null, fill
 ```
 
 To that (*without* the generator) :
-```
+```java
 // Read the program sources and compile them :
 String src = IOUtils.readText(JavaCLTutorial1.class.getResource("TutorialKernels.cl"));
 CLProgram program = context.createProgram(src);

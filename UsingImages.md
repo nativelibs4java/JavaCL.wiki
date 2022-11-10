@@ -7,7 +7,7 @@ OpenCL supports 2D and 3D images as first-class entities within computation kern
 ##  Image Formats 
 
 It's very easy to query an OpenCL implementation for supported image formats using `CLContext.getSupportedImageFormats` :
-```
+```java
 import com.nativelibs4java.opencl.*;
 
 CLContext context = JavaCL.createBestContext();
@@ -61,7 +61,7 @@ Please look at the [ImageTest](https://github.com/ochafik/nativelibs4java/tree/m
 ##  Sample Image Transform Program 
 
 Here it is :
-```
+```java
 import com.nativelibs4java.opencl.*;
 import java.io.*;
 import java.awt.image.*;

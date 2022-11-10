@@ -18,7 +18,7 @@ JavaCL even features a *slower* general Fourier Transform that works with input 
   * [DoubleDFT](https://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/util/fft/DoubleDFT.html)
 
 The following code computes an FFT and the reverse FFT in a few lines :
-```
+```c
 int n = 1024; // power-of-two
 float[] complexInput = new float[2 * n]; // interleaved real and imag values
 for (int i = 0; i < n; i++) {
@@ -40,7 +40,7 @@ These FFT classes can also operate directly on user-provided input and output [C
 JavaCL ships with a [Xorshift](https://en.wikipedia.org/wiki/Xorshift) random numbers generator, adapted to work in parallel (using a warmup phase).
 
 [ParallelRandom] was designed as a drop-in replacement for [https://download.oracle.com/javase/6/docs/api/java/util/Random.html java.util.Random](https://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/util/ParallelRandom.html) (albeit with a more limited API) :
-```
+```java
 ParallelRandom r = new ParallelRandom();
 while (true) {
     System.out.println(r.nextDouble());
@@ -60,7 +60,7 @@ JavaCL ships with the [ReductionUtils](https://nativelibs4java.sourceforge.net/j
 If you have a vector of float2 and need to compute the min of all its values, separating the x and y components, then you can even ask for a 2-channels reductor ! (reduction takes place independently on each channel)
 
 Here's how :
-```
+```java
 CLContext context = JavaCL.createBestContext();
 CLQueue queue = context.createDefaultQueue();
 // Create a one-channel int "min" reductor :
@@ -79,7 +79,7 @@ The [Java Matrix Package (UJMP)](./Universal) library is an amazing project that
 ###  Maven JavaCL Blas dependency 
 
 JavaCL's "javacl-blas" Maven package contains a lazy implementation of float and double 2D dense [Matrix] for the [UJMP](https://www.ujmp.org/apidocs/ujmp-core/apidocs/org/ujmp/core/Matrix.html) library.
-```
+```xml
 <project>
   ...
   <repositories>
@@ -105,7 +105,7 @@ JavaCL's "javacl-blas" Maven package contains a lazy implementation of float and
 ###  Transparently asynchronous operations 
 
 [CLDenseDoubleMatrix2D] and [https://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/blas/ujmp/CLDenseFloatMatrix2D.html CLDenseFloatMatrix2D](https://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/blas/ujmp/CLDenseDoubleMatrix2D.html) feature transparent asynchronicity, powered by the OpenCL event model under the hood. The statement :
-```
+```java
 Matrix abta = a.times(b).times(a.transpose());
 ```
 Returns a matrix, `abta`, that's probably not finished yet. Any attempt to read a specific component of that matrix will wait for all its write computations to finish.
@@ -124,17 +124,17 @@ Returns a matrix, `abta`, that's probably not finished yet. Any attempt to read 
 ###  Usage 
 
 To use OpenCL for all double and float 2D dense matrices :
-```
+```java
 MatrixMapper.getInstance().setDenseDoubleMatrix2DClass(CLDenseDoubleMatrix2D.class);
 MatrixMapper.getInstance().setDenseFloatMatrix2DClass(CLDenseFloatMatrix2D.class);
 ```
 You will then be able to create OpenCL-powered matrices with :
-```
+```java
 Matrix m = MatrixFactory.dense(10, 10);
 ```
 
 Or you can instantiate your matrices with the direct type :
-```
+```java
 CLDenseDoubleMatrix2D 
     a = new CLDenseDoubleMatrix2D(10),
     b = new CLDenseDoubleMatrix2D(10);

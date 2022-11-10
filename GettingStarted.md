@@ -47,12 +47,12 @@ It's very easy to create the sources for this tutorial with IDEA :
 First, please make sure you've properly installed [Maven](https://maven.apache.org/).
 
 Then simply type the following commands in a shell :
-```
+```bash
 mvn archetype:generate -DarchetypeGroupId=com.nativelibs4java -DarchetypeArtifactId=javacl-simple-tutorial -DarchetypeVersion=1.0.0-RC1 -DremoteRepositories=https://nativelibs4java.sourceforge.net/maven
 ```
 
 This will generate a directory with the following layout :
-  ```
+```
 JavaCLTutorial
 |__ pom.xml
 |__ src/
@@ -81,7 +81,7 @@ It contains two parts :
 ###  The Maven `pom.xml` project file 
 
 This file contains a single cross-platform JavaCL dependency :
-```
+```xml
   <repositories>
     <repository>
       <id>nativelibs4java</id>
@@ -104,7 +104,7 @@ It also contains the configuration needed by the [JavaCL Generator](./JavaCLGene
 ###  The `add_floats` OpenCL kernel 
 
 Here's our first kernel in `src/main/opencl/tutorial/TutorialKernels.cl` :
-```
+```c
 __kernel void add_floats(__global const float* a, __global const float* b, __global float* out, int n) 
 {
     int i = get_global_id(0);
@@ -120,7 +120,7 @@ It's very simple : it takes the global id of this execution (it will be executed
 ###  The JavaCL host program 
 
 Here's the contents of `src/main/java/tutorial/JavaCLTutorial1.java` :
-```
+```java
 package tutorial;
 
 import com.nativelibs4java.opencl.*;
@@ -175,12 +175,12 @@ public class JavaCLTutorial1 {
 ###  Running 
 
 If you're using Maven in command-line, type this in the shell in project's folder (otherwise, click on `Run` in your IDE of choice ;-)) :
-```
+```bash
 mvn compile exec:java -Dexec.mainClass=com.mycompany.JavaCLTutorial1
 ```
 
 The end of the output will look like this (please allow some time the first time Maven runs : it will download *many* files, but won't do it again ;-)) :
-```
+```c
 out[0] = 1.0
 out[1] = 1.3817732
 out[2] = 0.49315056
@@ -202,7 +202,7 @@ Saw that "javacl-generator" plugin configuration in the `pom.xml` file ?
 [JavaCL Generator](./JavaCLGenerator) is a tool that parses any `.cl` file present in `src/main/opencl` and creates a wrapper class that only accepts the correct argument types and numbers, instead of the all-forgiving [CLKernel.setArgs(Object...)](https://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/CLKernel.html#setArgs(java.lang.Object...)) that might make your program crash at runtime if you used an incorrect argument type (or missed an argument).
 
 As the Maven `pom.xml` file you've got from the archetype already contains the correct configuration for the generator, you can simply modify the host code as follows (see `JavaCLTutorial2.java`):
-```
+```java
         /* 
         This code is no longer needed :
         // Read the program sources and compile them :
@@ -232,7 +232,7 @@ The program wrappers will be regenerated automatically at each compilation, so t
 In the code above, we've initialized the `a` and `b` buffers with pointers to memory that we've filled by hand in Java... Why not fill it straight in OpenCL (i.e. on the GPU, if the context uses a GPU device) ?
 
 Let's consider this other kernel in `src/main/opencl/TutorialKernels.cl` :
-```
+```c
 __kernel void fill_in_values(__global float* a, __global float* b, int n) 
 {
     int i = get_global_id(0);
@@ -245,7 +245,7 @@ __kernel void fill_in_values(__global float* a, __global float* b, int n)
 ```
 
 With the following changes in the Java code (see `JavaCLTutorial3.java`) :
-```
+```java
         // Create OpenCL input and output buffers :
         CLBuffer<Float> 
             a = context.createFloatBuffer(Usage.InputOutput, n), // a and b are now read AND written to

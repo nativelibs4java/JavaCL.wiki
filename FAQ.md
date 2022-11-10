@@ -18,7 +18,7 @@ JavaCL comprises the following parts :
 ###  What does it look like ? 
 
   * JavaCL :
-  ```
+```java
 CLContext context = JavaCL.createBestContext();
 CLProgram program = context.createProgram(myKernelSource).build();
 CLKernel kernel = program.createKernel(
@@ -31,7 +31,7 @@ CLKernel kernel = program.createKernel(
 ```
   [See the complete example...](https://github.com/ochafik/nativelibs4java/tree/master/libraries/OpenCL/JavaCL/src/test/java/com/nativelibs4java/opencl/OpenCL4JavaBasicTest.java)
   * [ScalaCL](https://code.google.com/p/scalacl/) :
-```
+```scala
 import scalacl._
 import scala.math._
 val a = (1000 to 100000).cl
@@ -44,7 +44,7 @@ val r = f.zip(f.map(_ * 2f)).zipWithIndex.map(t => {
 ```
   [Learn More...](https://code.google.com/p/scalacl/wiki/FAQ)
   * OpenCL4Java : [wrappings] auto-JNAerated by [https://jnaerator.googlecode.com/ JNAerator](./C-style) (they use [https://jna.dev.java.net/ JNA](https://github.com/ochafik/nativelibs4java/tree/master/libraries/OpenCL/target/site/apidocs/com/nativelibs4java/opencl/OpenCLLibrary.html) to make the glue with native code)
-  ```		
+  ```c
 cl_device_id[] ids = new cl_device_id[nDevs];
 OpenCLLibrary.INSTANCE.clGetDeviceIDs(null, CL_DEVICE_TYPE_GPU | CL_DEVICE_TYPE_CPU, nDevs, ids, pCount));
 ...
@@ -90,7 +90,7 @@ If you've built JavaCL from the sources, you can also launch the demos directly 
   * Install JOGL properly as described on the [Build] page
   * Go to libraries/OpenCL/Demos/target
   * Launch your demo (read "What demos are available ?" on this page and pick the right demo class) :
-```
+```bash
 java -cp javacl-demos-1.0-SNAPSHOT-shaded.jar com.nativelibs4java.opencl.demos.hardware.HardwareReport
 ```
   (in Maveneese, "shaded" means "with all dependencies included" so there's only one JAR to put in the classpath, JOGL issues left apart)
