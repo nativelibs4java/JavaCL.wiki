@@ -20,9 +20,10 @@ JavaCL even features a *slower* general Fourier Transform that works with input 
 The following code computes an FFT and the reverse FFT in a few lines :
 ```
 int n = 1024; // power-of-two
-float[] complexInput = new float[* n](./2.md); // interleaved real and imag values
+float[] complexInput = new float[2 * n]; // interleaved real and imag values
 for (int i = 0; i < n; i++) {
-    complexInput[* 2](./i.md) = i; // pure-real input
+    complexInput[i * 2] = i; // pure-real input
+    complexInput[i * 2 + 1] = 0;
 }
 CLContext context = JavaCL.createBestContext(); // use createBestContext(DoubleSupport) for doubles
 CLQueue queue = context.createDefaultQueue();

@@ -8,7 +8,7 @@
 
 There are now quite a few [OpenCL](http://www.khronos.org/opencl/) implementations out there (and they're all working fine with JavaCL) :
   * [MacOS X 10.6 Snow Leopard](http://www.apple.com/macosx/technology/#opencl) comes with OpenCL pre-installed (won't work on earlier MacOS X versions)
-  * [Accelerated Parallel Processing (APP) SDK (formerly ATI Stream)] for ATI cards and/or any [http://en.wikipedia.org/wiki/SSE2 SSE2](./AMD.md)-enabled CPUs on all flavours of Linux and Windows (even works on [http://en.wikipedia.org/wiki/Intel_Atom Atom](http://developer.amd.com/gpu/AMDAPPSDK/Pages/default.aspx) CPUs !)
+  * [Accelerated Parallel Processing (APP) SDK (formerly ATI Stream)] for ATI cards and/or any [SSE2](http://en.wikipedia.org/wiki/SSE2)-enabled CPUs on all flavours of Linux and Windows (even works on [Atom](http://en.wikipedia.org/wiki/Intel_Atom) / [AMD](http://developer.amd.com/gpu/AMDAPPSDK/Pages/default.aspx) CPUs !)
   _Note that ATI Stream's CPU implementation only supports images in version 2.4_ (before, it will just crash your app !)
 
   _Also note_ that you don't need to install Catalyst drivers or build anything from the APPSDK package : simply untar the package, set up your LD_LIBRARY_PATH and sudo-untar the ICD registration package.
@@ -31,8 +31,8 @@ After a long radio silence, fresh forces are injected again into JOGL (now hoste
 
 As the jogamp OpenGL bindings are still a bit uneasy to install, here's a simplified install procedure to get the latest version of JOGL : 
   * Download the `NativeLibs4Java-assembled` JOGL package for your architecture + operating system :
-    * Windows [bits](./32.md) | [http://nativelibs4java.sourceforge.net/thirdparty/jogl/jogl-windows-amd64-latest.zip 64 bits](http://nativelibs4java.sourceforge.net/thirdparty/jogl/jogl-windows-i586-latest.zip)
-    * Linux [bits](./32.md) | [http://nativelibs4java.sourceforge.net/thirdparty/jogl/jogl-linux-amd64-latest.zip 64 bits](http://nativelibs4java.sourceforge.net/thirdparty/jogl/jogl-linux-i586-latest.zip)
+    * Windows [64 bits](http://nativelibs4java.sourceforge.net/thirdparty/jogl/jogl-windows-amd64-latest.zip) | [32 bits](http://nativelibs4java.sourceforge.net/thirdparty/jogl/jogl-windows-i586-latest.zip)
+    * Linux [64 bits](http://nativelibs4java.sourceforge.net/thirdparty/jogl/jogl-linux-amd64-latest.zip) | [32 bits](http://nativelibs4java.sourceforge.net/thirdparty/jogl/jogl-linux-i586-latest.zip)
     * [MacOS X](http://nativelibs4java.sourceforge.net/thirdparty/jogl/jogl-macosx-universal-latest.zip)
   * Extract the zip and put its content in your Java Runtime Environment "lib/ext" directory
     * On Linux, this is a path like one of these :

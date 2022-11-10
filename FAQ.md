@@ -69,7 +69,7 @@ To see all errors, please set the environment variable `CL_LOG_ERRORS` to `stdou
   * On Windows : `set CL_LOG_ERRORS=stdout`
   * On Unix / Linux / Mac OS X : `export CL_LOG_ERRORS=stdout`
 
-See [thread on macresearch.org](./this.md) or [http://www.khronos.org/message_boards/viewtopic.php?f=28&t=2061 that thread on khronos.org](http://www.macresearch.org/opencl_episode4#comment-15801) for more details.
+See [this thread on macresearch.org](http://www.macresearch.org/opencl_episode4#comment-15801) or [that thread on khronos.org](http://www.khronos.org/message_boards/viewtopic.php?f=28&t=2061) for more details.
 
 ###  Which platforms does JavaCL support ? 
 
