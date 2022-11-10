@@ -8,10 +8,10 @@ Welcome to the JavaCL wiki!
   * [Who's using JavaCL ?](./WhoUsesJavaCL)
   * Project
     * [Release Notes](./ReleaseNotes)
-    * [Build]
-    * [Maven]
-    * [Sources]
-    * [HardwareRequirements]
+    * [Build](./Build)
+    * [Maven](./Maven)
+    * [Sources](./Sources)
+    * [Hardware Requirements](./HardwareRequirements)
     * [Migrating from the JNA to the BridJ version](./MigratingFromJNAToBridJ)
   * Documentation
     * [Tutorials]
