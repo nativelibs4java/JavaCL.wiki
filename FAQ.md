@@ -4,7 +4,7 @@
 
 ###  What is JavaCL / ScalaCL / OpenCL4Java ? 
 
-JavaCL is an API that wraps the [OpenCL] library to make it available to the Java platform ([http://www.khronos.org/opencl/ OpenCL](http://www.khronos.org/opencl/) is the first open, royalty-free standard for cross-platform, parallel programming of modern processors and GPUs).
+JavaCL is an API that wraps the [OpenCL] library to make it available to the Java platform ([https://www.khronos.org/opencl/ OpenCL](https://www.khronos.org/opencl/) is the first open, royalty-free standard for cross-platform, parallel programming of modern processors and GPUs).
 
 *With JavaCL, Java programs can execute tasks directly on graphic cards and benefit from their massive parallel horsepower*.
 
@@ -12,8 +12,8 @@ JavaCL comprises the following parts :
   * a low-level API that matches 1 to 1 the C OpenCL API : OpenCL4Java. _Its direct use is deprecated_
   * a nice Object-Oriented API that retains all the power of the OpenCL API without most of the C head-scratching : JavaCL Core
   * demos
-  * basic utilities (parallel reduction, experimental matrix implementation for [UJMP](http://www.ujmp.org/)
-  * an experimental Scala DSL (Domain-Specific Language) : [ScalaCL](http://code.google.com/p/scalacl/)
+  * basic utilities (parallel reduction, experimental matrix implementation for [UJMP](https://www.ujmp.org/)
+  * an experimental Scala DSL (Domain-Specific Language) : [ScalaCL](https://code.google.com/p/scalacl/)
 
 ###  What does it look like ? 
 
@@ -30,7 +30,7 @@ CLKernel kernel = program.createKernel(
 ...
 ```
   [See the complete example...](https://github.com/ochafik/nativelibs4java/tree/master/libraries/OpenCL/JavaCL/src/test/java/com/nativelibs4java/opencl/OpenCL4JavaBasicTest.java)
-  * [ScalaCL](http://code.google.com/p/scalacl/) :
+  * [ScalaCL](https://code.google.com/p/scalacl/) :
 ```
 import scalacl._
 import scala.math._
@@ -42,8 +42,8 @@ val r = f.zip(f.map(_ * 2f)).zipWithIndex.map(t => {
     (exp(a).toFloat + b + i, a)
   })
 ```
-  [Learn More...](http://code.google.com/p/scalacl/wiki/FAQ)
-  * OpenCL4Java : [wrappings] auto-JNAerated by [http://jnaerator.googlecode.com/ JNAerator](./C-style) (they use [http://jna.dev.java.net/ JNA](https://github.com/ochafik/nativelibs4java/tree/master/libraries/OpenCL/target/site/apidocs/com/nativelibs4java/opencl/OpenCLLibrary.html) to make the glue with native code)
+  [Learn More...](https://code.google.com/p/scalacl/wiki/FAQ)
+  * OpenCL4Java : [wrappings] auto-JNAerated by [https://jnaerator.googlecode.com/ JNAerator](./C-style) (they use [https://jna.dev.java.net/ JNA](https://github.com/ochafik/nativelibs4java/tree/master/libraries/OpenCL/target/site/apidocs/com/nativelibs4java/opencl/OpenCLLibrary.html) to make the glue with native code)
   ```		
 cl_device_id[] ids = new cl_device_id[nDevs];
 OpenCLLibrary.INSTANCE.clGetDeviceIDs(null, CL_DEVICE_TYPE_GPU | CL_DEVICE_TYPE_CPU, nDevs, ids, pCount));
@@ -69,7 +69,7 @@ To see all errors, please set the environment variable `CL_LOG_ERRORS` to `stdou
   * On Windows : `set CL_LOG_ERRORS=stdout`
   * On Unix / Linux / Mac OS X : `export CL_LOG_ERRORS=stdout`
 
-See [this thread on macresearch.org](http://www.macresearch.org/opencl_episode4#comment-15801) or [that thread on khronos.org](http://www.khronos.org/message_boards/viewtopic.php?f=28&t=2061) for more details.
+See [this thread on macresearch.org](https://www.macresearch.org/opencl_episode4#comment-15801) or [that thread on khronos.org](https://www.khronos.org/message_boards/viewtopic.php?f=28&t=2061) for more details.
 
 ###  Which platforms does JavaCL support ? 
 
@@ -124,15 +124,15 @@ Please read [ReadFromAndWriteToBuffersAndImages]
 
 ###  My question is not here... How can I get some help ? 
 
-JavaCL has a [user group / mailing-list](http://groups.google.com/group/nativelibs4java) : you can search in its archive to find similar past questions or post a new message, we'll try to help the best we can.
+JavaCL has a [user group / mailing-list](https://groups.google.com/group/nativelibs4java) : you can search in its archive to find similar past questions or post a new message, we'll try to help the best we can.
 
 ###  How can I contribute ? 
 
 Here are some ways to contribute to JavaCL :
-  * Join the [user group / mailing-list](http://groups.google.com/group/nativelibs4java) and help newbies
+  * Join the [user group / mailing-list](https://groups.google.com/group/nativelibs4java) and help newbies
   * Download the source code and make it evolve / help fix bugs (for a list of pending bugs, please [go to the Issues page](./Issues)
   * Make remarks / suggestions / create content for the project's documentation (including this page)
   * Create new demos
   * Contribute hardware (weird platforms, weird graphic cards) to the project
   * Contribute money to JavaCL's author : 
-  <a href="http://sourceforge.net/donate/index.php?group_id=266856"><img src="http://images.sourceforge.net/images/project-support.jpg" width="88" height="32" border="0" alt="Support This Project" /> </a> (Olivier Chafik is also the author of [JNAerator](http://jnaerator.googlecode.com))
+  <a href="https://sourceforge.net/donate/index.php?group_id=266856"><img src="https://images.sourceforge.net/images/project-support.jpg" width="88" height="32" border="0" alt="Support This Project" /> </a> (Olivier Chafik is also the author of [JNAerator](https://jnaerator.googlecode.com))

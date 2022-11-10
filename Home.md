@@ -2,7 +2,7 @@ Welcome to the JavaCL wiki!
 
   * [FAQ](./FAQ)
   * [Get / Install](./Usage)
-  * [API Documentation](http://nativelibs4java.sourceforge.net/javacl/api/stable/)
+  * [API Documentation](https://nativelibs4java.sourceforge.net/javacl/api/stable/)
   * [Getting Started (Tutorial)](./GettingStarted)
   * [Credits & License (BSD)](./CreditsAndLicense)
   * [Who's using JavaCL ?](./WhoUsesJavaCL)
@@ -26,4 +26,4 @@ Welcome to the JavaCL wiki!
     * [OpenGL Sharing](./SharingDataWithOpenGL)
     * [FFT, Reduction, Random...](./Goodies)
     * [Troubleshooting on Linux](./TroubleShootingJavaCLOnLinux)
-    * [Context Pooling (advanced)](http://code.google.com/p/nativelibs4java/wiki/OpenCLContextPooling)
+    * [Context Pooling (advanced)](https://code.google.com/p/nativelibs4java/wiki/OpenCLContextPooling)

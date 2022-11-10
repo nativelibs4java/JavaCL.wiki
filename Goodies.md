@@ -4,18 +4,18 @@
 
 ##  Fourier Transforms (DFT, power-of-two FFT) 
 
-JavaCL ships with ready-to-use [FFT](http://en.wikipedia.org/wiki/Fast_Fourier_transform) utility classes (Fourier transform and inverse transform) :
-  * [FloatFFTPow2](http://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/util/fft/FloatFFTPow2.html)
-  * [DoubleFFTPow2](http://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/util/fft/DoubleFFTPow2.html)
+JavaCL ships with ready-to-use [FFT](https://en.wikipedia.org/wiki/Fast_Fourier_transform) utility classes (Fourier transform and inverse transform) :
+  * [FloatFFTPow2](https://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/util/fft/FloatFFTPow2.html)
+  * [DoubleFFTPow2](https://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/util/fft/DoubleFFTPow2.html)
 
-It is pretty similar to Apache Common's [FastFourierTransformer](http://commons.apache.org/math/api-2.1/org/apache/commons/math/transform/FastFourierTransformer.html) class, except that :
+It is pretty similar to Apache Common's [FastFourierTransformer](https://commons.apache.org/math/api-2.1/org/apache/commons/math/transform/FastFourierTransformer.html) class, except that :
   * It's *significantly faster* (even when run on a CPU OpenCL device)
   * It has floats and doubles variants (Apache's implementation only deals with doubles)
-  * It uses primitive arrays instead of arrays of [Complex](http://commons.apache.org/math/api-2.1/org/apache/commons/math/complex/Complex.html) for complex data (it interleaves real and imaginary values in an array that's twice as big)
+  * It uses primitive arrays instead of arrays of [Complex](https://commons.apache.org/math/api-2.1/org/apache/commons/math/complex/Complex.html) for complex data (it interleaves real and imaginary values in an array that's twice as big)
 
 JavaCL even features a *slower* general Fourier Transform that works with input sizes that aren't powers of two :
-  * [FloatDFT](http://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/util/fft/FloatDFT.html)
-  * [DoubleDFT](http://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/util/fft/DoubleDFT.html)
+  * [FloatDFT](https://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/util/fft/FloatDFT.html)
+  * [DoubleDFT](https://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/util/fft/DoubleDFT.html)
 
 The following code computes an FFT and the reverse FFT in a few lines :
 ```
@@ -33,13 +33,13 @@ float[] transformed = fft.transform(queue, complexInput, false);
 float[] transformedBack = fft.transform(queue, transformed, true);
 ```
 
-These FFT classes can also operate directly on user-provided input and output [CLBuffer](http://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/CLBuffer.html) instances, to avoid back-and-forth conversions from Java primitive arrays to OpenCL memory (useful if you're trying to do the FFT of data that was just transformed by OpenCL).
+These FFT classes can also operate directly on user-provided input and output [CLBuffer](https://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/CLBuffer.html) instances, to avoid back-and-forth conversions from Java primitive arrays to OpenCL memory (useful if you're trying to do the FFT of data that was just transformed by OpenCL).
 
 ##  Parallel Random Numbers Generator 
 
-JavaCL ships with a [Xorshift](http://en.wikipedia.org/wiki/Xorshift) random numbers generator, adapted to work in parallel (using a warmup phase).
+JavaCL ships with a [Xorshift](https://en.wikipedia.org/wiki/Xorshift) random numbers generator, adapted to work in parallel (using a warmup phase).
 
-[ParallelRandom] was designed as a drop-in replacement for [http://download.oracle.com/javase/6/docs/api/java/util/Random.html java.util.Random](http://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/util/ParallelRandom.html) (albeit with a more limited API) :
+[ParallelRandom] was designed as a drop-in replacement for [https://download.oracle.com/javase/6/docs/api/java/util/Random.html java.util.Random](https://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/util/ParallelRandom.html) (albeit with a more limited API) :
 ```
 ParallelRandom r = new ParallelRandom();
 while (true) {
@@ -51,7 +51,7 @@ while (true) {
 
 It's very easy to perform many parallel operations in OpenCL, but exploiting its parallel horse-power to aggregate the results is a bit harder.
 
-JavaCL ships with the [ReductionUtils](http://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/util/ReductionUtils.html) class, which aggregates OpenCL data using simple associative and symmetrical operations :
+JavaCL ships with the [ReductionUtils](https://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/util/ReductionUtils.html) class, which aggregates OpenCL data using simple associative and symmetrical operations :
   * min
   * max
   * sum
@@ -74,11 +74,11 @@ int value = reductor.reduce(queue, input).get();
 
 ##  UJMP Matrices 
 
-The [Java Matrix Package (UJMP)](./Universal) library is an amazing project that provides a comprehensive API that covers most if not all linear algebra needs, with default implementations as well as wrapper implementations for all existing prominent Java matrix packages on Earth (give a look at its [http://www.ujmp.org/java-matrix/feature-list/ features list](http://ujmp.org), it's just mind-bloggling !).
+The [Java Matrix Package (UJMP)](./Universal) library is an amazing project that provides a comprehensive API that covers most if not all linear algebra needs, with default implementations as well as wrapper implementations for all existing prominent Java matrix packages on Earth (give a look at its [https://www.ujmp.org/java-matrix/feature-list/ features list](https://ujmp.org), it's just mind-bloggling !).
 
 ###  Maven JavaCL Blas dependency 
 
-JavaCL's "javacl-blas" Maven package contains a lazy implementation of float and double 2D dense [Matrix] for the [UJMP](http://www.ujmp.org/apidocs/ujmp-core/apidocs/org/ujmp/core/Matrix.html) library.
+JavaCL's "javacl-blas" Maven package contains a lazy implementation of float and double 2D dense [Matrix] for the [UJMP](https://www.ujmp.org/apidocs/ujmp-core/apidocs/org/ujmp/core/Matrix.html) library.
 ```
 <project>
   ...
@@ -87,7 +87,7 @@ JavaCL's "javacl-blas" Maven package contains a lazy implementation of float and
     <repository>
       <id>nativelibs4java</id>
       <name>nativelibs4java Maven2 Repository</name>
-      <url>http://nativelibs4java.sourceforge.net/maven</url>
+      <url>https://nativelibs4java.sourceforge.net/maven</url>
     </repository>
   </repositories>
 
@@ -104,7 +104,7 @@ JavaCL's "javacl-blas" Maven package contains a lazy implementation of float and
 
 ###  Transparently asynchronous operations 
 
-[CLDenseDoubleMatrix2D] and [http://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/blas/ujmp/CLDenseFloatMatrix2D.html CLDenseFloatMatrix2D](http://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/blas/ujmp/CLDenseDoubleMatrix2D.html) feature transparent asynchronicity, powered by the OpenCL event model under the hood. The statement :
+[CLDenseDoubleMatrix2D] and [https://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/blas/ujmp/CLDenseFloatMatrix2D.html CLDenseFloatMatrix2D](https://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/blas/ujmp/CLDenseDoubleMatrix2D.html) feature transparent asynchronicity, powered by the OpenCL event model under the hood. The statement :
 ```
 Matrix abta = a.times(b).times(a.transpose());
 ```

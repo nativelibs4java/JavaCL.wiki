@@ -2,12 +2,12 @@
 
 
 
-All NativeLibs4Java's sub-projects can be built from [sources](http://code.google.com/p/nativelibs4java/source/browse/) in one step.
+All NativeLibs4Java's sub-projects can be built from [sources](https://code.google.com/p/nativelibs4java/source/browse/) in one step.
 This includes :
-  * [JavaCL, ScalaCL and OpenCL4Java](http://code.google.com/p/javacl/)
-  * [JNAerator](http://code.google.com/p/jnaerator/)
-  * [BridJ](http://code.google.com/p/bridj/)
-  * [Mono4Java](http://code.google.com/p/nativelibs4java/wiki/Mono)
+  * [JavaCL, ScalaCL and OpenCL4Java](https://code.google.com/p/javacl/)
+  * [JNAerator](https://code.google.com/p/jnaerator/)
+  * [BridJ](https://code.google.com/p/bridj/)
+  * [Mono4Java](https://code.google.com/p/nativelibs4java/wiki/Mono)
 
 ##  Full build (first time) 
 
@@ -16,7 +16,7 @@ It will take some time, so you'll want to have a coffee during the build (if you
 
 Subsequent builds will be much quicker (see next section), and can be launched from your Maven-aware IDE of choice.
 
-  * First, [install Maven](http://maven.apache.org/download.html).
+  * First, [install Maven](https://maven.apache.org/download.html).
   * Checkout [nativelibs4java files](https://github.com/ochafik/nativelibs4java/tree/master/libraries/) :
     ```
 git clone git@github.com:ochafik/nativelibs4java.git
@@ -42,7 +42,7 @@ To avoid launching tests, you can append a `-Dmaven.test.skip=true` argument to 
 
 ##  Installing JOGL 2.x (updated !) 
 
-Two files in JavaCL's sources rely on the Jogamp JOGL OpenGL bindings (`ParticlesDemo.java` and `JOGLTest.java`). It should be easy to use the [Lightweight Java Game Library (LWJGL)](http://www.lwjgl.org/) library instead, any contribution in that direction would be welcome.
+Two files in JavaCL's sources rely on the Jogamp JOGL OpenGL bindings (`ParticlesDemo.java` and `JOGLTest.java`). It should be easy to use the [Lightweight Java Game Library (LWJGL)](https://www.lwjgl.org/) library instead, any contribution in that direction would be welcome.
 
 To proceed with the build, you can delete these files or install JOGL manually.
 

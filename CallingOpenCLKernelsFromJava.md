@@ -60,11 +60,11 @@ Start by adding the following required repositories to your project's pom.xml fi
 <repositories>
   <repository>
     <id>nativelibs4java</id>
-    <url>http://nativelibs4java.sourceforge.net/maven</url>
+    <url>https://nativelibs4java.sourceforge.net/maven</url>
   </repository>
   <repository>
     <id>jnaerator</id>
-    <url>http://jnaerator.sourceforge.net/maven</url>
+    <url>https://jnaerator.sourceforge.net/maven</url>
   </repository>
 </repositories>
 ```

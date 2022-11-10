@@ -10,45 +10,45 @@ This quick tutorial will get you through setting up a JavaCL project.
 
 You can either create a plain Maven project by hand and modify its `pom.xml` as below, or use the fully automated way that uses a Maven archetype :
   * Create a new project
-  [http://javacl.googlecode.com/svn/wiki/images/NetbeansArchetype-NewProject.png]
+  [https://javacl.googlecode.com/svn/wiki/images/NetbeansArchetype-NewProject.png]
   * Choose `Maven / Project from Archetype` :
-  [http://javacl.googlecode.com/svn/wiki/images/NetbeansArchetype-ChooseProject.png]
+  [https://javacl.googlecode.com/svn/wiki/images/NetbeansArchetype-ChooseProject.png]
   * In the `Maven Archetype` screen, click on `Add`, fill-in the details then click on `Ok` :
     * Group Id = `com.nativelibs4java`
     * Archetype Id = `javacl-simple-tutorial`
     * Version = `1.0.0-RC1`
-    * Repository = `http://nativelibs4java.sourceforge.net/maven`
-  [http://javacl.googlecode.com/svn/wiki/images/NetbeansArchetype-AchetypeDetails.png]
+    * Repository = `https://nativelibs4java.sourceforge.net/maven`
+  [https://javacl.googlecode.com/svn/wiki/images/NetbeansArchetype-AchetypeDetails.png]
   * Select the custom archetype you've just created and click on `Next`, then `Finish` :
-  [http://javacl.googlecode.com/svn/wiki/images/NetbeansArchetype-CustomArchetype.png]
+  [https://javacl.googlecode.com/svn/wiki/images/NetbeansArchetype-CustomArchetype.png]
 
 ###  With IntelliJ IDEA 
 
-This will work with the open source Community Edition as well as with the Ultimate Edition. If you haven't tried it yet, [IntelliJ IDEA](http://www.jetbrains.com/idea/) is a great IDE to work with...
+This will work with the open source Community Edition as well as with the Ultimate Edition. If you haven't tried it yet, [IntelliJ IDEA](https://www.jetbrains.com/idea/) is a great IDE to work with...
 
 It's very easy to create the sources for this tutorial with IDEA :
-  * Make sure to install [Maven](http://maven.apache.org/) and set the `M2_HOME` environment variable properly
+  * Make sure to install [Maven](https://maven.apache.org/) and set the `M2_HOME` environment variable properly
   * Create a new project
-  [http://javacl.googlecode.com/svn/wiki/images/IdeaArchetype-FileNewProject.png]
+  [https://javacl.googlecode.com/svn/wiki/images/IdeaArchetype-FileNewProject.png]
   * Select `Create a project from scratch` :
-  [http://javacl.googlecode.com/svn/wiki/images/IdeaArchetype-NewProject.png]
+  [https://javacl.googlecode.com/svn/wiki/images/IdeaArchetype-NewProject.png]
   * Choose a name for your tutorial project and select `Maven Module` for the type of the project, then click on `Next` :
-  [http://javacl.googlecode.com/svn/wiki/images/IdeaArchetype-NewMavenProject.png]
+  [https://javacl.googlecode.com/svn/wiki/images/IdeaArchetype-NewMavenProject.png]
   * Tick `Create from archetype` and click on `Add archetype`, then fill-in the details :
     * Group Id = `com.nativelibs4java`
     * Archetype Id = `javacl-simple-tutorial`
     * Version = `1.0.0-RC1`
-    * Repository = `http://nativelibs4java.sourceforge.net/maven`
-  [http://javacl.googlecode.com/svn/wiki/images/IdeaArchetype-AddArchetype.png]
+    * Repository = `https://nativelibs4java.sourceforge.net/maven`
+  [https://javacl.googlecode.com/svn/wiki/images/IdeaArchetype-AddArchetype.png]
   * Click `Ok` and `Finish` : you're done
 
 ###  With Maven in command-line 
 
-First, please make sure you've properly installed [Maven](http://maven.apache.org/).
+First, please make sure you've properly installed [Maven](https://maven.apache.org/).
 
 Then simply type the following commands in a shell :
 ```
-mvn archetype:generate -DarchetypeGroupId=com.nativelibs4java -DarchetypeArtifactId=javacl-simple-tutorial -DarchetypeVersion=1.0.0-RC1 -DremoteRepositories=http://nativelibs4java.sourceforge.net/maven
+mvn archetype:generate -DarchetypeGroupId=com.nativelibs4java -DarchetypeArtifactId=javacl-simple-tutorial -DarchetypeVersion=1.0.0-RC1 -DremoteRepositories=https://nativelibs4java.sourceforge.net/maven
 ```
 
 This will generate a directory with the following layout :
@@ -86,7 +86,7 @@ This file contains a single cross-platform JavaCL dependency :
     <repository>
       <id>nativelibs4java</id>
       <name>nativelibs4java Maven2 Repository</name>
-      <url>http://nativelibs4java.sourceforge.net/maven</url>
+      <url>https://nativelibs4java.sourceforge.net/maven</url>
     </repository>
   </repositories>
   
@@ -199,7 +199,7 @@ out[9] = -0.49901175
 
 Saw that "javacl-generator" plugin configuration in the `pom.xml` file ?
 
-[JavaCL Generator](./JavaCLGenerator) is a tool that parses any `.cl` file present in `src/main/opencl` and creates a wrapper class that only accepts the correct argument types and numbers, instead of the all-forgiving [CLKernel.setArgs(Object...)](http://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/CLKernel.html#setArgs(java.lang.Object...)) that might make your program crash at runtime if you used an incorrect argument type (or missed an argument).
+[JavaCL Generator](./JavaCLGenerator) is a tool that parses any `.cl` file present in `src/main/opencl` and creates a wrapper class that only accepts the correct argument types and numbers, instead of the all-forgiving [CLKernel.setArgs(Object...)](https://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/CLKernel.html#setArgs(java.lang.Object...)) that might make your program crash at runtime if you used an incorrect argument type (or missed an argument).
 
 As the Maven `pom.xml` file you've got from the archetype already contains the correct configuration for the generator, you can simply modify the host code as follows (see `JavaCLTutorial2.java`):
 ```
@@ -275,6 +275,6 @@ That's it ! In this short tutorial, you've seen how to :
 
 Want to see more ? Give a look a some [samples and demos](./SamplesAndDemos).
 
-Need more info on how to write kernels ? Make sure to read the official [OpenCL 1.0 Reference Pages](http://www.khronos.org/registry/cl/sdk/1.0/docs/man/xhtml/).
+Need more info on how to write kernels ? Make sure to read the official [OpenCL 1.0 Reference Pages](https://www.khronos.org/registry/cl/sdk/1.0/docs/man/xhtml/).
 
-Something not clear / got questions ? Join the [NativeLibs4Java Community's mailing-list](http://groups.google.com/group/nativelibs4java) !
+Something not clear / got questions ? Join the [NativeLibs4Java Community's mailing-list](https://groups.google.com/group/nativelibs4java) !

@@ -6,34 +6,34 @@
 
 ###  OpenCL implementation 
 
-There are now quite a few [OpenCL](http://www.khronos.org/opencl/) implementations out there (and they're all working fine with JavaCL) :
-  * [MacOS X 10.6 Snow Leopard](http://www.apple.com/macosx/technology/#opencl) comes with OpenCL pre-installed (won't work on earlier MacOS X versions)
-  * [Accelerated Parallel Processing (APP) SDK (formerly ATI Stream)] for ATI cards and/or any [SSE2](http://en.wikipedia.org/wiki/SSE2)-enabled CPUs on all flavours of Linux and Windows (even works on [Atom](http://en.wikipedia.org/wiki/Intel_Atom) / [AMD](http://developer.amd.com/gpu/AMDAPPSDK/Pages/default.aspx) CPUs !)
+There are now quite a few [OpenCL](https://www.khronos.org/opencl/) implementations out there (and they're all working fine with JavaCL) :
+  * [MacOS X 10.6 Snow Leopard](https://www.apple.com/macosx/technology/#opencl) comes with OpenCL pre-installed (won't work on earlier MacOS X versions)
+  * [Accelerated Parallel Processing (APP) SDK (formerly ATI Stream)] for ATI cards and/or any [SSE2](https://en.wikipedia.org/wiki/SSE2)-enabled CPUs on all flavours of Linux and Windows (even works on [Atom](https://en.wikipedia.org/wiki/Intel_Atom) / [AMD](https://developer.amd.com/gpu/AMDAPPSDK/Pages/default.aspx) CPUs !)
   _Note that ATI Stream's CPU implementation only supports images in version 2.4_ (before, it will just crash your app !)
 
   _Also note_ that you don't need to install Catalyst drivers or build anything from the APPSDK package : simply untar the package, set up your LD_LIBRARY_PATH and sudo-untar the ICD registration package.
-  * [NVIDIA drivers](http://www.nvidia.com/object/cuda_opencl_new.html) for NVIDIA cards
-  * [Intel OpenCL SDK](http://software.intel.com/en-us/articles/intel-opencl-sdk/) for Intel CPUs on Windows and Linux
+  * [NVIDIA drivers](https://www.nvidia.com/object/cuda_opencl_new.html) for NVIDIA cards
+  * [Intel OpenCL SDK](https://software.intel.com/en-us/articles/intel-opencl-sdk/) for Intel CPUs on Windows and Linux
 
 ###  Optional : OpenGL bindings 
 
-If you want to share data between OpenCL and OpenGL, you'll need an OpenGL library such as JOGL or [LWJGL](http://lwjgl.org/).
+If you want to share data between OpenCL and OpenGL, you'll need an OpenGL library such as JOGL or [LWJGL](https://lwjgl.org/).
 
 ####  Lightweight Java Game Library (LWJGL) 
 
-The excellent [Lightweight Java Game Library (LWJGL)](http://lwjgl.org/) is a premier choice for OpenGL and OpenAL cross-platform programming in Java, providing a fast close-to-metal API.
+The excellent [Lightweight Java Game Library (LWJGL)](https://lwjgl.org/) is a premier choice for OpenGL and OpenAL cross-platform programming in Java, providing a fast close-to-metal API.
 
-It [can be installed in many various ways, including Maven](http://www.lwjgl.org/wiki/index.php?title=Main_Page#Getting_started).
+It [can be installed in many various ways, including Maven](https://www.lwjgl.org/wiki/index.php?title=Main_Page#Getting_started).
 
 ####  Jogamp JOGL 
 
-After a long radio silence, fresh forces are injected again into JOGL (now hosted at [jogamp.org](http://jogamp.org/)), with even alternative OpenCL bindings.
+After a long radio silence, fresh forces are injected again into JOGL (now hosted at [jogamp.org](https://jogamp.org/)), with even alternative OpenCL bindings.
 
 As the jogamp OpenGL bindings are still a bit uneasy to install, here's a simplified install procedure to get the latest version of JOGL : 
   * Download the `NativeLibs4Java-assembled` JOGL package for your architecture + operating system :
-    * Windows [64 bits](http://nativelibs4java.sourceforge.net/thirdparty/jogl/jogl-windows-amd64-latest.zip) | [32 bits](http://nativelibs4java.sourceforge.net/thirdparty/jogl/jogl-windows-i586-latest.zip)
-    * Linux [64 bits](http://nativelibs4java.sourceforge.net/thirdparty/jogl/jogl-linux-amd64-latest.zip) | [32 bits](http://nativelibs4java.sourceforge.net/thirdparty/jogl/jogl-linux-i586-latest.zip)
-    * [MacOS X](http://nativelibs4java.sourceforge.net/thirdparty/jogl/jogl-macosx-universal-latest.zip)
+    * Windows [64 bits](https://nativelibs4java.sourceforge.net/thirdparty/jogl/jogl-windows-amd64-latest.zip) | [32 bits](https://nativelibs4java.sourceforge.net/thirdparty/jogl/jogl-windows-i586-latest.zip)
+    * Linux [64 bits](https://nativelibs4java.sourceforge.net/thirdparty/jogl/jogl-linux-amd64-latest.zip) | [32 bits](https://nativelibs4java.sourceforge.net/thirdparty/jogl/jogl-linux-i586-latest.zip)
+    * [MacOS X](https://nativelibs4java.sourceforge.net/thirdparty/jogl/jogl-macosx-universal-latest.zip)
   * Extract the zip and put its content in your Java Runtime Environment "lib/ext" directory
     * On Linux, this is a path like one of these :
 ```
@@ -43,7 +43,7 @@ As the jogamp OpenGL bindings are still a bit uneasy to install, here's a simpli
       So you might install JOGL like this (download included, shown here for i586 architecture) :
 ```
 cd /usr/lib/jvm/java-6-openjdk/jre/lib/ext/
-sudo wget http://nativelibs4java.sourceforge.net/thirdparty/jogl/jogl-linux-i586-latest.zip
+sudo wget https://nativelibs4java.sourceforge.net/thirdparty/jogl/jogl-linux-i586-latest.zip
 sudo unzip jogl-linux*.zip
 sudo rm jogl-linux*.zip
 ```
@@ -61,7 +61,7 @@ C:\Program Files\Java\jre-1.6.0\lib\ext
 
 ###  With Maven 
 
-The JavaCL plugin can be used with [Maven](http://maven.apache.org/), simply edit your `pom.xml` as follows :
+The JavaCL plugin can be used with [Maven](https://maven.apache.org/), simply edit your `pom.xml` as follows :
 ```
 <project>
   ...
@@ -70,7 +70,7 @@ The JavaCL plugin can be used with [Maven](http://maven.apache.org/), simply edi
     <repository>
       <id>nativelibs4java</id>
       <name>nativelibs4java Maven2 Repository</name>
-      <url>http://nativelibs4java.sourceforge.net/maven</url>
+      <url>https://nativelibs4java.sourceforge.net/maven</url>
     </repository>
   </repositories>
 
@@ -92,14 +92,14 @@ Add these two lines to your project file :
 import sbt._
 class MyProject(info: ProjectInfo) extends DefaultProject(info)
 {
-  val nativelibs4javaRepo = "NativeLibs4Java Repository" at "http://nativelibs4java.sourceforge.net/maven/"
+  val nativelibs4javaRepo = "NativeLibs4Java Repository" at "https://nativelibs4java.sourceforge.net/maven/"
   val javacl = "com.nativelibs4java" % "javacl" % "1.0.0-RC1"
 }
 ```
 
 ###  Raw download 
 
-If you're not using Maven, Gradle, sbt or any other build manager, you can proceed to the [downloads section](http://code.google.com/p/javacl/downloads/list) and add `javacl-x.x.x-shaded.jar` to your classpath manually :
+If you're not using Maven, Gradle, sbt or any other build manager, you can proceed to the [downloads section](https://code.google.com/p/javacl/downloads/list) and add `javacl-x.x.x-shaded.jar` to your classpath manually :
 
 Compile some code :
 ```

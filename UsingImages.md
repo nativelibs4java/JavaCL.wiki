@@ -16,7 +16,7 @@ for (CLImageFormat format : formats)
     System.out.println("Supported format : " + format);
 ```
 
-The [OpenCL specification](http://www.khronos.org/registry/cl/sdk/1.0/docs/man/xhtml/clGetSupportedImageFormats.html) guarantees that the following formats are available on all OpenCL implementations :
+The [OpenCL specification](https://www.khronos.org/registry/cl/sdk/1.0/docs/man/xhtml/clGetSupportedImageFormats.html) guarantees that the following formats are available on all OpenCL implementations :
   * `RGBA, UNormInt8`
   * `RGBA, UNormInt16`
   * `RGBA, SignedInt8`
@@ -29,7 +29,7 @@ The [OpenCL specification](http://www.khronos.org/registry/cl/sdk/1.0/docs/man/x
   * `RGBA, Float`
   * `BGRA, UNormInt8`
 
-This means that an OpenCL implementation may not support any grayscale image type natively, but JavaCL still offers easy ways to handle [BufferedImages](http://download.oracle.com/javase/6/docs/api/java/awt/image/BufferedImage.html) of the `TYPE_BYTE_GRAY` and `TYPE_USHORT_GRAY` types (see below).
+This means that an OpenCL implementation may not support any grayscale image type natively, but JavaCL still offers easy ways to handle [BufferedImages](https://download.oracle.com/javase/6/docs/api/java/awt/image/BufferedImage.html) of the `TYPE_BYTE_GRAY` and `TYPE_USHORT_GRAY` types (see below).
 
 ##  Reading and Writing to CLImage(2D/3D) 
 
@@ -52,7 +52,7 @@ Only the following BufferedImage types are supported :
 One has to know the exact memory layout of the OpenCL image when reading or writing the image data directly.
 
 Please refer to the OpenCL documentation :
-  * [cl_image_format](http://www.khronos.org/registry/cl/sdk/1.0/docs/man/xhtml/cl_image_format.html)
+  * [cl_image_format](https://www.khronos.org/registry/cl/sdk/1.0/docs/man/xhtml/cl_image_format.html)
 
 ###  Examples 
 

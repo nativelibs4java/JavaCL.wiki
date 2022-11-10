@@ -19,17 +19,17 @@ Yup, that's it.
 
 ###  Vertex Buffer Objects (VBO) 
 
-They'll be visible to OpenCL as `CLBuffer<Byte>` instances (see [CLContext.createBufferFromGLBuffer(...)](http://nativelibs4java.sourceforge.net/sites/javacl/apidocs/com/nativelibs4java/opencl/CLContext.html#createBufferFromGLBuffer(com.nativelibs4java.opencl.CLMem.Usage,%20int)))
+They'll be visible to OpenCL as `CLBuffer<Byte>` instances (see [CLContext.createBufferFromGLBuffer(...)](https://nativelibs4java.sourceforge.net/sites/javacl/apidocs/com/nativelibs4java/opencl/CLContext.html#createBufferFromGLBuffer(com.nativelibs4java.opencl.CLMem.Usage,%20int)))
 ```
 int vbo = ... ;
 CLBuffer<Byte> buffer = context.createBufferFromGLBuffer(usage, vbo);
 ```
 
 ###  Render Buffers 
-See [CLContext.createImage2DFromGLRenderBuffer](http://nativelibs4java.sourceforge.net/sites/javacl/apidocs/com/nativelibs4java/opencl/CLContext.html#createImage2DFromGLRenderBuffer(com.nativelibs4java.opencl.CLMem.Usage,%20int))
+See [CLContext.createImage2DFromGLRenderBuffer](https://nativelibs4java.sourceforge.net/sites/javacl/apidocs/com/nativelibs4java/opencl/CLContext.html#createImage2DFromGLRenderBuffer(com.nativelibs4java.opencl.CLMem.Usage,%20int))
 
 ###  2D Textures 
-See [CLContext.createImage2DFromGLTexture2D](http://nativelibs4java.sourceforge.net/sites/javacl/apidocs/com/nativelibs4java/opencl/CLContext.html#createImage2DFromGLTexture2D(com.nativelibs4java.opencl.CLMem.Usage,%20com.nativelibs4java.opencl.CLContext.GLTextureTarget,%20int,%20int))
+See [CLContext.createImage2DFromGLTexture2D](https://nativelibs4java.sourceforge.net/sites/javacl/apidocs/com/nativelibs4java/opencl/CLContext.html#createImage2DFromGLTexture2D(com.nativelibs4java.opencl.CLMem.Usage,%20com.nativelibs4java.opencl.CLContext.GLTextureTarget,%20int,%20int))
 
 ###  3D Textures 
-See [CLContext. createImage3DFromGLTexture3D](http://nativelibs4java.sourceforge.net/sites/javacl/apidocs/com/nativelibs4java/opencl/CLContext.html#createImage3DFromGLTexture3D(com.nativelibs4java.opencl.CLMem.Usage,%20int,%20int))
+See [CLContext. createImage3DFromGLTexture3D](https://nativelibs4java.sourceforge.net/sites/javacl/apidocs/com/nativelibs4java/opencl/CLContext.html#createImage3DFromGLTexture3D(com.nativelibs4java.opencl.CLMem.Usage,%20int,%20int))

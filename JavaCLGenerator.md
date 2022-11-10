@@ -36,7 +36,7 @@ __kernel void fill_in_values(__global float* a, __global float* b, int n)
 
 ###  Maven configuration for the JavaCL Generator 
 
-This is the configuration needed in your `pom.xml` to make use of the generator (it adds up to the [JavaCL dependency and NativeLibs4Java repository configuration](http://code.google.com/p/javacl/wiki/Usage#With_Maven)) :
+This is the configuration needed in your `pom.xml` to make use of the generator (it adds up to the [JavaCL dependency and NativeLibs4Java repository configuration](https://code.google.com/p/javacl/wiki/Usage#With_Maven)) :
 ```
 <project>
   ...
@@ -107,7 +107,7 @@ public class TutorialKernels extends CLAbstractUserProgram {
 
 With the generator, you get *compile-time checks* of the argument types of your kernels, with *complete synchronization with your OpenCL sources*.
 
-The alternative is to call [CLKernel.setArgs(Object...)](http://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/CLKernel.html#setArgs(java.lang.Object...)) on your kernels prior to enqueuing them for execution, and it's dangerous for you might not be using the correct number of arguments or the correct argument types  : your program will then crash at runtime or just be buggy and make you cry.
+The alternative is to call [CLKernel.setArgs(Object...)](https://nativelibs4java.sourceforge.net/javacl/api/stable/com/nativelibs4java/opencl/CLKernel.html#setArgs(java.lang.Object...)) on your kernels prior to enqueuing them for execution, and it's dangerous for you might not be using the correct number of arguments or the correct argument types  : your program will then crash at runtime or just be buggy and make you cry.
 
 Remember why you're using Java/Scala instead of Php/Ruby ? Get the free compile-time checks for OpenCL now ;-)
 
@@ -140,11 +140,11 @@ CLEvent addEvt = addFloatsKernel.enqueueNDRange(queue, globalSizes, fillEvt);
 
 ##  How does it work ? 
 
-Well, it's just a derivative of [JNAerator] (which is written by the same [http://ochafik.com/ original author](http://code.google.com/p/jnaerator/) as JavaCL ;-))
+Well, it's just a derivative of [JNAerator] (which is written by the same [https://ochafik.com/ original author](https://code.google.com/p/jnaerator/) as JavaCL ;-))
 
 
 ##  Legal details (no need to read that) 
 
 The generated Java sources (OpenCL wrappers) are explicitly left free of any copyright/licensing bullshit from nativelibs4java, so you can do whatever you want with them (they mainly reflect your OpenCL code anyway).
 
-The generator itself, however, is currently licensed under the LGPL, as it is a derivative of [JNAerator] (it is planned to switch it to the BSD license, [CreditsAndLicense as JavaCL itself](http://code.google.com/p/jnaerator/), but JNAerator needs to decouple from JNA first so it may take a while...).
+The generator itself, however, is currently licensed under the LGPL, as it is a derivative of [JNAerator] (it is planned to switch it to the BSD license, [CreditsAndLicense as JavaCL itself](https://code.google.com/p/jnaerator/), but JNAerator needs to decouple from JNA first so it may take a while...).

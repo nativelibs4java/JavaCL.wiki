@@ -138,7 +138,7 @@ try {
 
 ##  Important Note on Endianness 
 
-Each OpenCL device can have a different [endianness](http://en.wikipedia.org/wiki/Endianness).
+Each OpenCL device can have a different [endianness](https://en.wikipedia.org/wiki/Endianness).
 
 This makes it very hard to share the same buffers between two devices with mismatching endianness (for instance, take a little endian Intel Core device vs. a big endian Radeon 4850  GPU device on the same ATI Stream platform).
 

@@ -4,7 +4,7 @@
 
 The current mainstream release of JavaCL / OpenCL4Java / ScalaCL uses JNA as a way of calling C functions from Java.
 
-However, the author of JavaCL and JNAerator (used to automatically generate JNA wrappers out of C headers) also created an alternative to JNA, designed for better usability, compatibility with C++ and performance : [BridJ](http://code.google.com/p/bridj/).
+However, the author of JavaCL and JNAerator (used to automatically generate JNA wrappers out of C headers) also created an alternative to JNA, designed for better usability, compatibility with C++ and performance : [BridJ](https://code.google.com/p/bridj/).
 
 The promises of BridJ, relative to JavaCL, are :
   * much faster structs
@@ -20,7 +20,7 @@ However, JNA's direct mode does not support many constructs that are highly need
 
 BridJ, on the other side, performs all its call in direct mode (direct means that all BridJ functions are declared as "native", and their binding implies dynamic native code generation on the native side).
 
-BridJ also features a "raw" call mode (see [BridJ Design](http://code.google.com/p/bridj/wiki/Design)), which uses optimized assembly thunks so that the resulting performance nears that of hand-written JNI.
+BridJ also features a "raw" call mode (see [BridJ Design](https://code.google.com/p/bridj/wiki/Design)), which uses optimized assembly thunks so that the resulting performance nears that of hand-written JNI.
 
 ##  Other benefits of BridJ over JNA for JavaCL 
 
